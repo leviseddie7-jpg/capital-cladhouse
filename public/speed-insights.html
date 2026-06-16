@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed Insights Integration</title>
+</head>
+<body>
+    <h1>Vercel Speed Insights Integration Guide</h1>
+    <p>This project has been configured with @vercel/speed-insights.</p>
+    
+    <h2>For Frontend Integration:</h2>
+    <p>If your frontend is built with a supported framework, add Speed Insights using the appropriate method:</p>
+    
+    <h3>React/Next.js:</h3>
+    <pre><code>import { SpeedInsights } from '@vercel/speed-insights/react';
+
+function App() {
+  return (
+    &lt;&gt;
+      {/* Your app content */}
+      &lt;SpeedInsights /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+
+    <h3>Vue:</h3>
+    <pre><code>import { SpeedInsights } from '@vercel/speed-insights/vue';
+
+// In your main component
+&lt;template&gt;
+  &lt;div&gt;
+    {/* Your app content */}
+    &lt;SpeedInsights /&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+
+    <h3>Plain HTML/JavaScript:</h3>
+    <pre><code>&lt;script type="module"&gt;
+  import { injectSpeedInsights } from '@vercel/speed-insights';
+  injectSpeedInsights();
+&lt;/script&gt;</code></pre>
+
+    <h2>Important Notes:</h2>
+    <ul>
+        <li>Speed Insights only tracks data in production mode</li>
+        <li>Enable Speed Insights in your Vercel Dashboard under Project Settings → Speed Insights</li>
+        <li>Data will appear in the dashboard after deployment and user visits</li>
+        <li>This is a client-side tracking solution for frontend performance metrics</li>
+    </ul>
+
+    <script type="module">
+        // Demo: Inject Speed Insights on this page
+        import { injectSpeedInsights } from '@vercel/speed-insights';
+        injectSpeedInsights({ debug: true });
+    </script>
+</body>
+</html>

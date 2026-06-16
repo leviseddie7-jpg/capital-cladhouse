@@ -7,12 +7,16 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const productRoutes = require("./routes/productRoutes");
 const orderRoutes = require("./routes/orderRoutes");
+const speedInsightsMiddleware = require("./middleware/speedInsights");
 
 connectDB();
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+// Serve Speed Insights documentation and resources
+app.use('/speed-insights', express.static(path.join(__dirname, 'public')));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
@@ -24,6 +28,9 @@ app.get("/", (req, res) => {
 
 // Serve frontend static files when in production
 if (process.env.NODE_ENV === 'production') {
+  // Apply Speed Insights middleware to inject tracking into HTML responses
+  app.use(speedInsightsMiddleware);
+  
   app.use(express.static(path.join(__dirname, '..', 'frontend', 'dist')));
 
   app.get('*', (req, res) => {
